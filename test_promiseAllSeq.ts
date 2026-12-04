@@ -42,15 +42,19 @@ Deno.test("promiseAllSeq", async (t) => {
   await t.step("with error in between", async () => {
     const string = "hallo";
     const err = new Error("testError");
+    const newLocal = [
+      echo(err),
+      echo(string),
+      echo(err),
+    ];
     await assertRejects(async () => {
       await promiseAllSeq<Error | string>(
-        [
-          echo(err),
-          echo(string),
-        ],
+        newLocal,
         (_) => Promise.resolve("sdf"),
         (_, _2) => "asdf",
       );
     }, Error);
+
+    await Promise.allSettled(newLocal); // just for the test to not leak
   });
 });
