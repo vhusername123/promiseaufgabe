@@ -1,9 +1,9 @@
-export async function promiseAllSeq<T>(
-  promises: ArrayLike<Promise<T>>,
-  job: (item: T) => Promise<T>,
-  combine: (beforeJob: T, afterJob: T) => T,
-): Promise<T[]> {
-  const returner: T[] = [];
+export async function promiseAllSeqInput,<Input, Middle=Input, Output=Input>(
+  promises: ArrayLike<Promise<Input>>,
+  job: (item: Input) => Promise<Middle>,
+  combine: (beforeJob: Input, afterJob: Middle) => Output,
+): Promise<Output[]> {
+  const returner: Output[] = [];
   for (let i = 0; i < promises.length; i++) {
     try {
       const item = await promises[i];
