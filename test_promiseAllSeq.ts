@@ -43,10 +43,14 @@ Deno.test("promiseAllSeq", async (t) => {
     const string = "hallo";
     const err = new Error("testError");
     await assertRejects(async () => {
-      await promiseAllSeq<Error | string>([
-        echo(err),
-        echo(string),
-      ]);
+      await promiseAllSeq<Error | string>(
+        [
+          echo(err),
+          echo(string),
+        ],
+        (_) => Promise.resolve("sdf"),
+        (_, _2) => "asdf",
+      );
     }, Error);
   });
 });
