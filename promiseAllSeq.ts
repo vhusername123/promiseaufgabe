@@ -1,14 +1,14 @@
-export async function promiseAllSeqInput,<Input, Middle=Input, Output=Input>(
-  promises: ArrayLike<Promise<Input>>,
+export async function promiseAllSeqInput<Input, Middle=Input, Output=Input>(
+  promises: ArrayLike<Input>,
   job: (item: Input) => Promise<Middle>,
-  combine: (beforeJob: Input, afterJob: Middle) => Output,
+  combine: (afterJob: Middle, beforeJob: Input) => Output,
 ): Promise<Output[]> {
   const returner: Output[] = [];
   for (let i = 0; i < promises.length; i++) {
     try {
       const item = await promises[i];
       const jobItem = job(item);
-      returner.push(combine(item, await jobItem));
+      returner.push(combine(await jobItem, item));
     } catch (e) {
       throw e;
     }
